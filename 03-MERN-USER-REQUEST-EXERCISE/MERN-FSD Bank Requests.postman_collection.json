@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "MERN-FSD Bank Requests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Exercise 03: User and Request Models - Bank Loan Requests (42 test cases)"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "requestId", "value": "" },
+    { "key": "userId", "value": "" }
+  ],
+  "item": [
+    { "name": "01 Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    {
+      "name": "02 Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@12345\"\n}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "03 Register User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Arun Kumar\",\n  \"email\": \"arun@example.com\",\n  \"password\": \"Secure@123\",\n  \"age\": 24\n}" },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "04 Create Loan Request (USER)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"loanType\": \"HOME\",\n  \"amount\": 2500000,\n  \"tenureMonths\": 240,\n  \"purpose\": \"Purchase of a 2 BHK apartment in Chennai\"\n}" },
+        "url": "{{baseUrl}}/api/requests"
+      }
+    },
+    { "name": "10 My Requests (USER)", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests/my" } },
+    { "name": "13 All Requests (ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests" } },
+    { "name": "14 Get One Request (Owner or ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/api/requests/{{requestId}}" } },
+    {
+      "name": "19 Edit Request (Owner, PENDING)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 2000000,\n  \"tenureMonths\": 180\n}" },
+        "url": "{{baseUrl}}/api/requests/{{requestId}}"
+      }
+    },
+    { "name": "25 Cancel Request (Owner, PENDING)", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/requests/{{requestId}}/cancel" } },
+    {
+      "name": "30 Approve Request (ADMIN)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"APPROVED\",\n  \"remarks\": \"Documents verified\"\n}" },
+        "url": "{{baseUrl}}/api/requests/{{requestId}}/status"
+      }
+    },
+    {
+      "name": "31 Reject Request (ADMIN)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"REJECTED\",\n  \"remarks\": \"Insufficient income proof\"\n}" },
+        "url": "{{baseUrl}}/api/requests/{{requestId}}/status"
+      }
+    },
+    { "name": "34 All Users (ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/api/users" } },
+    { "name": "36 Requests of One User (ADMIN)", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/{{userId}}/requests" } },
+    { "name": "38 Delete User & Cascade Requests (ADMIN)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/{{userId}}" } },
+    { "name": "37 Delete Request -> 404", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/requests/{{requestId}}" } }
+  ]
+}
