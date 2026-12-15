@@ -168,3 +168,8 @@ MERN-FSD/
 | `feature/user-crud` | Exercise 01 (User Management CRUD) |
 | `feature/jwt-auth` | Exercise 02 (JWT Auth with Secure Cookies) |
 | `feature/user-request` | Exercise 03 (User & Request Bank Loan Workflow) |
+
+
+## Exercise isolation and verification
+
+The three exercises are independent backends. Start only one default-port server at a time, use separate databases, and keep the `.env` files local. Run the corresponding Postman collection and verify MongoDB records before asserting test results. No Vercel/Render deployment is configured for these exercises in the connected accounts. The original exercise requirements take precedence over general maintenance suggestions.
