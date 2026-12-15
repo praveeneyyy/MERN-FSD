@@ -1,4 +1,4 @@
-# 03-MERN-USER-REQUEST-EXERCISE
+# Excercise 3 — User and Request Models (Bank Loan Requests)
 
 Bank Loan Requests API built on Exercise 02, adding the `Request` model (`1:M` relationship with `User`), strict request lifecycle state machine (`PENDING` → `APPROVED` / `REJECTED` / `CANCELLED`), owner-only editing/cancellation, admin review decisions, safe `populate`, and cascade user deletion.
 

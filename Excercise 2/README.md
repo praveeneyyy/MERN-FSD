@@ -1,4 +1,4 @@
-# 02-MERN-JWT-AUTH-EXERCISE
+# Excercise 2 — JWT Authentication with Secure Cookies
 
 Standalone JWT Authentication API with `httpOnly` secure cookies, Mongoose schema validation, bcrypt password hashing, role-based access control (`USER`, `ADMIN`), and one-time admin provisioning.
 
