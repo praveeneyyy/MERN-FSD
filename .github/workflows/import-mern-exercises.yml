@@ -1,0 +1,23 @@
+name: Import generated MERN exercise source
+on:
+  push:
+    branches: [feature/exercises-04-05-fullstack]
+    paths: ['.build/mern-exercises.tar.xz.b64']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/exercises-04-05-fullstack
+      - name: Unpack source files
+        run: |
+          base64 --decode .build/mern-exercises.tar.xz.b64 > /tmp/mern-exercises.tar.xz
+          tar -xJf /tmp/mern-exercises.tar.xz
+          rm -rf .build
+          rm -f .github/workflows/import-mern-exercises.yml
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'feat: implement exercises 04 and 05 from assignment specifications'
+          git push origin HEAD:feature/exercises-04-05-fullstack
