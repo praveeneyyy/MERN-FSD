@@ -2,7 +2,7 @@ name: Import generated MERN exercise source
 on:
   push:
     branches: [feature/exercises-04-05-fullstack]
-    paths: ['.build/mern-exercises.tar.xz.b64']
+    paths: ['.build/part4.txt']
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
           ref: feature/exercises-04-05-fullstack
       - name: Unpack source files
         run: |
-          base64 --decode .build/mern-exercises.tar.xz.b64 > /tmp/mern-exercises.tar.xz
+          cat .build/part{1,2,3,4}.txt | base64 --decode > /tmp/mern-exercises.tar.xz
           tar -xJf /tmp/mern-exercises.tar.xz
           rm -rf .build
           rm -f .github/workflows/import-mern-exercises.yml
