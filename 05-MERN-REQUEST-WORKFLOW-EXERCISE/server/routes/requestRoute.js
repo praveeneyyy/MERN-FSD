@@ -1,0 +1,12 @@
+const router=require("express").Router(),controller=require("../controller/requestController"),{protect,authorizeRoles}=require("../middleware/authMiddleware");
+router.use(protect);
+router.post("/",authorizeRoles("USER"),controller.createRequest);
+router.get("/my",authorizeRoles("USER"),controller.getMyRequests);
+router.get("/",authorizeRoles("ADMIN"),controller.getAllRequests);
+router.get("/:id",controller.getRequestById);
+router.patch("/:id",controller.updateRequest);
+router.patch("/:id/submit",controller.submitRequest);
+router.delete("/:id",controller.discardRequest);
+router.patch("/:id/cancel",controller.cancelRequest);
+router.patch("/:id/status",authorizeRoles("ADMIN"),controller.decideRequest);
+module.exports=router;

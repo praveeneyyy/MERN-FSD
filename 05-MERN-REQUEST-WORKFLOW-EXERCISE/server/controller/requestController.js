@@ -1,0 +1,12 @@
+const service=require("../service/requestServices");
+const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
+const ok=(res,code,message,data,extra={})=>res.status(code).json({success:true,message,...extra,data});
+exports.createRequest=wrap(async(req,res)=>ok(res,201,"Draft created successfully",await service.create(req.body,req.user._id)));
+exports.getMyRequests=wrap(async(req,res)=>{const data=await service.mine(req.user._id);ok(res,200,"Requests fetched successfully",data,{count:data.length});});
+exports.getAllRequests=wrap(async(req,res)=>{const data=await service.all();ok(res,200,"Requests fetched successfully",data,{count:data.length});});
+exports.getRequestById=wrap(async(req,res)=>ok(res,200,"Request fetched successfully",await service.one(req.params.id,req.user)));
+exports.updateRequest=wrap(async(req,res)=>ok(res,200,"Draft updated successfully",await service.edit(req.params.id,req.body,req.user)));
+exports.submitRequest=wrap(async(req,res)=>ok(res,200,"Request submitted successfully",await service.submit(req.params.id,req.user)));
+exports.cancelRequest=wrap(async(req,res)=>ok(res,200,"Request cancelled successfully",await service.cancel(req.params.id,req.user)));
+exports.discardRequest=wrap(async(req,res)=>ok(res,200,"Draft discarded successfully",await service.discard(req.params.id,req.user)));
+exports.decideRequest=wrap(async(req,res)=>{const data=await service.decide(req.params.id,req.body,req.user);ok(res,200,data.status==="APPROVED"?"Request approved successfully":"Request rejected successfully",data);});
