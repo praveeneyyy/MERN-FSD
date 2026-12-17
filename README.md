@@ -1,6 +1,6 @@
 # MERN-FSD — Full Stack Development Repository
 
-Comprehensive MERN backend repository implementing the **T.I.M.E MERN Full Stack Development** exercises. Each exercise lives in its own isolated `backend/` project with dedicated dependencies, environment configuration, MongoDB database, Postman collection, and documentation.
+MERN full-stack repository implementing the **T.I.M.E MERN Full Stack Development** exercises. Each exercise has its own folder with a separate frontend and/or backend project as required.
 
 ---
 
@@ -42,6 +42,12 @@ MERN-FSD/
 │       ├── .gitignore
 │       ├── index.js
 │       └── package.json
+├── Excercise 4/
+│   └── frontend/                         # Exercise 04: React authentication (Exercise 03 API)
+├── Excercise 5/
+│   ├── backend/                          # Exercise 05: Standalone loan request API
+│   ├── frontend/                         # Exercise 05: React loan request workflow
+│   └── README.md
 └── README.md
 ```
 
@@ -54,6 +60,8 @@ MERN-FSD/
 | **Exercise 01** | `Excercise 1/backend/` | `user_crud_dev` | Express 5, Mongoose schema validation, Argon2id, User CRUD | — |
 | **Exercise 02** | [Excercise 2/backend](Excercise%202/backend/README.md) | `mern_fsd_jwt_auth` | JWT in `httpOnly` cookie, `cookie-parser`, bcrypt `pre("save")` hook, RBAC (`USER`, `ADMIN`), one-time `createAdmin.js` | **41 / 41 passed** |
 | **Exercise 03** | [Excercise 3/backend](Excercise%203/backend/README.md) | `mern_fsd_bank_requests` | `1:M` User → Request referencing & safe `populate`, lifecycle state machine, owner-only edit/cancel, cascade user delete | **42 / 42 passed** |
+| **Exercise 04** | [Excercise 4/frontend](Excercise%204/frontend/README.md) | Uses Exercise 03 database | React registration, login, session restore, dashboard, route guards | Not verified here |
+| **Exercise 05** | [Excercise 5](Excercise%205/README.md) | `mern_fsd_request_workflow` | Full-stack loan request lifecycle, draft privacy, soft deletion, role-based decisions | Not verified here |
 
 ---
 
@@ -160,11 +168,19 @@ MERN-FSD/
 
 ---
 
+## Exercises 04 and 05 — Run locally
+
+- Exercise 04: run the existing Exercise 03 API first, then `cd "Excercise 4/frontend"`, `npm install`, and `npm run dev`.
+- Exercise 05: configure `Excercise 5/backend/.env` from its example, install dependencies, create the admin with `npm run admin`, and run `npm start`. In another terminal, go to `Excercise 5/frontend`, install dependencies, and run `npm run dev`.
+- Both frontends proxy relative `/api` requests to the appropriate backend. Configure the real Render URL in their Vercel rewrites before deployment.
+- Use Node.js 22 LTS (22.12 or newer for Vite 7).
+
 ## Branches
 
 | Branch | Purpose |
 |---|---|
-| `main` | Integrated repository with Exercises 1, 2, and 3 |
+| `main` | Default branch |
+| `feature/exercises-04-05-fullstack` | Exercises 04 and 05 with consistent folder naming |
 | `feature/user-crud` | Exercise 01 (User Management CRUD) |
 | `feature/jwt-auth` | Exercise 02 (JWT Auth with Secure Cookies) |
 | `feature/user-request` | Exercise 03 (User & Request Bank Loan Workflow) |
@@ -172,4 +188,4 @@ MERN-FSD/
 
 ## Exercise isolation and verification
 
-The three exercises are independent backends. Start only one default-port server at a time, use separate databases, and keep the `.env` files local. Run the corresponding Postman collection and verify MongoDB records before asserting test results. No Vercel/Render deployment is configured for these exercises in the connected accounts. The original exercise requirements take precedence over general maintenance suggestions.
+Exercises 1–3 and 5 have independent backends. Exercise 4 uses the Exercise 3 backend. Start only one default-port server at a time, use separate databases, and keep the `.env` files local. Run the corresponding Postman collection and verify MongoDB records before asserting test results. No Vercel/Render deployment is configured for these exercises in the connected accounts. The original exercise requirements take precedence over general maintenance suggestions.

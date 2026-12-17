@@ -8,7 +8,7 @@ A standalone Vite/React client for the Exercise 05 MongoDB/Express backend. The 
 3. Browse `http://localhost:5173`. Requests use the local Vite `/api` proxy to the Express server.
 
 ## Deploy
-Vercel Root Directory: `05-MERN-REQUEST-WORKFLOW-EXERCISE/client`; build `npm run build`, output `dist`. Replace `YOUR-BACKEND.onrender.com` in `vercel.json` with the actual deployed Exercise 05 server host before deploying. The Vercel `/api` rewrite maintains a first-party httpOnly cookie. Do not configure a direct browser-to-Render API origin.
+Vercel Root Directory: `Excercise 5/frontend`; build `npm run build`, output `dist`. Replace `YOUR-BACKEND.onrender.com` in `vercel.json` with the actual deployed Exercise 05 server host before deploying. The Vercel `/api` rewrite maintains a first-party httpOnly cookie. Do not configure a direct browser-to-Render API origin.
 
 ## Roles and states
 USER: register, login, view own requests; create DRAFT, edit/submit/discard DRAFT, cancel PENDING. ADMIN (provisioned by server script): list submitted requests, approve/reject PENDING. ADMIN cannot see DRAFT. Discarded requests are hidden. APPROVED/REJECTED/CANCELLED are immutable.
