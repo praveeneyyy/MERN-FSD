@@ -13,6 +13,7 @@ const register = async (req, res, next) => {
     return res.status(201).json({
       success: true,
       message: "User registered successfully",
+      _id: data._id,
       data,
     });
   } catch (err) {
@@ -46,6 +47,7 @@ const logout = (_req, res) => {
 const me = (req, res) => {
   return res.status(200).json({
     success: true,
+    _id: req.user._id,
     data: {
       _id: req.user._id,
       name: req.user.name,

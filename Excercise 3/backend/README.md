@@ -38,5 +38,6 @@ Bank Loan Requests API built on Exercise 02, adding the `Request` model (`1:M` r
 | DELETE | `/api/users/:id` | `ADMIN` (non-`ADMIN` only; cascades requests) |
 
 ## Verification
-- Automated verification suite executed against MongoDB (`mern_fsd_bank_requests`): **42/42 passed**.
+- Use a disposable MongoDB database. Seed the admin from the CLI before testing admin login. Registration does not authenticate a user: log in as the required role and keep its session cookie for protected requests.
+- The Postman collection provides example requests; its entries are not a claim that the external evaluator passed.
 - Postman collection exported at `MERN-FSD Bank Requests.postman_collection.json`.

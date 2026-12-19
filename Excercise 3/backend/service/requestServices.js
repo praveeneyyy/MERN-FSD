@@ -4,7 +4,21 @@ const { createError } = require("./authServices");
 
 const EDITABLE_FIELDS = ["loanType", "amount", "tenureMonths", "purpose"];
 
+const assertFieldTypes = (fields) => {
+  for (const key of ["loanType", "purpose"]) {
+    if (Object.hasOwn(fields, key) && typeof fields[key] !== "string") {
+      throw createError(400, `${key} must be a string`);
+    }
+  }
+  for (const key of ["amount", "tenureMonths"]) {
+    if (Object.hasOwn(fields, key) && !Number.isFinite(fields[key])) {
+      throw createError(400, `${key} must be a number`);
+    }
+  }
+};
+
 const createRequest = async (body, userId) => {
+  assertFieldTypes(body || {});
   const { loanType, amount, tenureMonths, purpose } = body || {};
   const request = new Request({
     user: userId,
@@ -79,6 +93,7 @@ const updateRequest = async (id, body, requestingUser) => {
     throw createError(400, "Only loanType, amount, tenureMonths and purpose can be edited");
   }
 
+  assertFieldTypes(updates);
   for (const key of keys) {
     request[key] = updates[key];
   }

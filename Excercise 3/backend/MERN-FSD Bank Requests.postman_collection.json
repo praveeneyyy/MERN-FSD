@@ -30,6 +30,15 @@
       }
     },
     {
+      "name": "03b Login User (sets session cookie)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"arun@example.com\",\"password\":\"Secure@123\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
       "name": "04 Create Loan Request (USER)",
       "request": {
         "method": "POST",
