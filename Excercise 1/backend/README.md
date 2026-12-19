@@ -87,7 +87,7 @@ Get-Service -Name "*mongo*" | Select-Object Name, Status, StartType
 
 - **`name`**: Required string with at least one non-whitespace character after trimming.
 - **`email`**: Required, trimmed, lowercased, regex-validated (supports plus tags and subdomains), and enforced unique via MongoDB index (`409` on duplicates).
-- **`password`**: Required on creation (and validated with the same rules on update). Minimum 8 characters, at least 1 uppercase letter, 1 lowercase letter, and 1 special character (digits optional). Hashed with **Argon2id** into `passwordHash`. Neither `password` nor `passwordHash` is ever returned in API responses.
+- **`password`**: Required on creation (and validated with the same rules on update). Minimum 8 characters, at least 1 uppercase letter, 1 lowercase letter, and 1 special character (digits optional). Hashed with **bcrypt** before storage. The password hash is never returned in API responses.
 - **`age`**: Required whole JSON number strictly greater than `18` (`18`, decimals, and numeric strings are rejected).
 - **`role`**: Server-assigned `"user"`. Client-supplied `role`, `passwordHash`, or unknown fields are rejected with `400`.
 
