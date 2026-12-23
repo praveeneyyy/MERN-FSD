@@ -13,7 +13,7 @@ export const toBody=v=>({loanType:v.loanType,amount:Number(v.amount),tenureMonth
 export function validateDecision(status,remarks){
 const errors=[];
 if(!["APPROVED","REJECTED"].includes(status))errors.push("Status must be APPROVED or REJECTED");
-if(status==="REJECTED"&&!String(remarks||"").trim())errors.push("Remarks are required when rejecting a request");
+if(status==="REJECTED"&&!String(remarks||"").trim())errors.push("Remarks are required");
 if(String(remarks||"").length>300)errors.push("Remarks cannot exceed 300 characters");
 return errors;
 }
