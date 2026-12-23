@@ -4,9 +4,9 @@ import {setSessionExpiredHandler} from "../api/axiosClient";
 const Context=createContext(null);
 export function AuthProvider({children}){
 const [user,setUser]=useState(null),[status,setStatus]=useState("loading"),[notice,setNotice]=useState("");
-const restore=useCallback(async()=>{
+const restore=useCallback(async({fromAuthenticatedPage=false}={})=>{
  try{const {data}=await getMe();setUser(data.data);setStatus("authenticated");return data.data;}
- catch(e){if(e.response?.status===401){setUser(null);setStatus("guest");return null;}setUser(null);setStatus("guest");setNotice("Cannot reach the server. Please try again.");return null;}
+ catch(e){if(e.response?.status===401){if(fromAuthenticatedPage)setNotice("Session expired. Please log in again.");setUser(null);setStatus("guest");return null;}setUser(null);setStatus("guest");setNotice("Cannot reach the server. Please try again.");return null;}
 },[]);
 useEffect(()=>{restore();},[restore]);
 useEffect(()=>{setSessionExpiredHandler(()=>{setUser(null);setStatus("guest");setNotice("Session expired. Please log in again.");});return()=>setSessionExpiredHandler(()=>{});},[]);
